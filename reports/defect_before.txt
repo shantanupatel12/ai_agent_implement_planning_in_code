@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "reports/defect_demo.py", line 4, in <module>
+    assert "tests" not in got, f"DEFECT: completed step offered again: {got}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: DEFECT: completed step offered again: ['docs', 'tests', 'ready']

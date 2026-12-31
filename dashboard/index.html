@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release plan dashboard</title>
+<style>
+:root{color-scheme:light dark}body{max-width:960px;margin:auto;padding:24px;font:15px/1.5 system-ui,sans-serif;background:light-dark(#f2f1f7,#17161f);color:light-dark(#1e1b2e,#e8e6f2)}
+h1{font-family:Georgia,serif;margin:0}button{font:inherit;padding:8px 16px}
+details{border:1px solid #8886;background:light-dark(#fff,#211f2c);padding:10px 14px;margin:8px 0}
+.s{display:inline-block;border:2px solid var(--c);border-radius:4px;padding:2px 10px;margin:4px 6px 4px 0}
+pre{overflow-x:auto;font-size:13px}
+</style>
+<h1>Can this release proceed?</h1><p>Readiness runs only after verified test evidence.</p>
+<button id="go">Run all scenarios</button><p id="sum" role="status"></p><main id="out"></main>
+<script>
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const colour=s=>s=="completed"?"#1f8a5b":s=="partial"?"#a86b00":"#c23b4e";
+async function load(){sum.textContent="Running…";
+try{const d=await(await fetch("/api/run")).json(),s=d.summary;
+sum.textContent=`${s.runs} scenarios, ${s.attempts} step attempts, ${s.latency_ms} ms. `+Object.entries(s.by_status).map(([k,v])=>`${k}: ${v}`).join(", ");
+out.replaceChildren(...d.results.map(r=>{const box=el("details","");box.append(el("summary",`${r.name}: ${r.status} ${r.reason}`));
+for(const[k,v]of Object.entries(r.steps)){const c=el("span",`${k}: ${v}`);c.className="s";c.style.setProperty("--c",colour(v));box.append(c)}
+box.append(el("p",`Owner: ${r.owner}. ${r.recovery}`),el("pre",JSON.stringify(r,null,2)));return box}))}
+catch(e){sum.textContent="Could not run. Check that dashboard/app.py is running, then try again."}}
+go.onclick=load;load();
+</script></html>

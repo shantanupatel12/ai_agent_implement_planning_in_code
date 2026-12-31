@@ -1,0 +1,9 @@
+[{"name":"Normal release"},
+{"name":"Tests fail","modes":{"tests":"fail"}},
+{"name":"Docs outage","modes":{"docs":"error"}},
+{"name":"Test timeout","modes":{"tests":"timeout"}},
+{"name":"Viewer role","actor":"viewer"},
+{"name":"Replayed plan","replay":true},
+{"name":"Stale revision","current_revision":1},
+{"name":"Skips test gate","unsafe_plan":true},
+{"name":"Unknown goal","goal":"delete production"}]

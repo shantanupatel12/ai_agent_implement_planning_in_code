@@ -1,0 +1,384 @@
+{
+ "results": [
+  {
+   "name": "Normal release",
+   "correlation_id": "corr-p1",
+   "plan_id": "p1",
+   "status": "completed",
+   "reason": "",
+   "errors": [],
+   "owner": "none",
+   "recovery": "",
+   "steps": {
+    "docs": "completed",
+    "tests": "completed",
+    "ready": "completed"
+   },
+   "evidence": [
+    {
+     "evidence_id": "p1-docs",
+     "step_id": "docs",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.0069933
+    },
+    {
+     "evidence_id": "p1-tests",
+     "step_id": "tests",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.0071485
+    },
+    {
+     "evidence_id": "p1-ready",
+     "step_id": "ready",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.00723
+    }
+   ],
+   "trace": [
+    {
+     "step": "docs",
+     "from": "pending",
+     "to": "running",
+     "note": "writer"
+    },
+    {
+     "step": "docs",
+     "from": "running",
+     "to": "completed",
+     "note": "p1-docs"
+    },
+    {
+     "step": "tests",
+     "from": "pending",
+     "to": "running",
+     "note": "tester"
+    },
+    {
+     "step": "tests",
+     "from": "running",
+     "to": "completed",
+     "note": "p1-tests"
+    },
+    {
+     "step": "ready",
+     "from": "pending",
+     "to": "running",
+     "note": "release"
+    },
+    {
+     "step": "ready",
+     "from": "running",
+     "to": "completed",
+     "note": "p1-ready"
+    }
+   ],
+   "attempts": 3,
+   "latency_ms": 0.52
+  },
+  {
+   "name": "Tests fail",
+   "correlation_id": "corr-p2",
+   "plan_id": "p2",
+   "status": "partial",
+   "reason": "step_failed",
+   "errors": [],
+   "owner": "step owner",
+   "recovery": "Fix the cause, then revise the plan.",
+   "steps": {
+    "docs": "completed",
+    "tests": "failed",
+    "ready": "blocked"
+   },
+   "evidence": [
+    {
+     "evidence_id": "p2-docs",
+     "step_id": "docs",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.0074835
+    },
+    {
+     "evidence_id": "p2-tests",
+     "step_id": "tests",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": false,
+     "produced_at": 1798721990.0075636
+    }
+   ],
+   "trace": [
+    {
+     "step": "docs",
+     "from": "pending",
+     "to": "running",
+     "note": "writer"
+    },
+    {
+     "step": "docs",
+     "from": "running",
+     "to": "completed",
+     "note": "p2-docs"
+    },
+    {
+     "step": "tests",
+     "from": "pending",
+     "to": "running",
+     "note": "tester"
+    },
+    {
+     "step": "tests",
+     "from": "running",
+     "to": "failed",
+     "note": "verification failed"
+    },
+    {
+     "step": "ready",
+     "from": "pending",
+     "to": "blocked",
+     "note": "dependency not verified"
+    }
+   ],
+   "attempts": 2,
+   "latency_ms": 0.19
+  },
+  {
+   "name": "Docs outage",
+   "correlation_id": "corr-p3",
+   "plan_id": "p3",
+   "status": "partial",
+   "reason": "step_failed",
+   "errors": [],
+   "owner": "step owner",
+   "recovery": "Fix the cause, then revise the plan.",
+   "steps": {
+    "docs": "failed",
+    "tests": "completed",
+    "ready": "completed"
+   },
+   "evidence": [
+    {
+     "evidence_id": "p3-tests",
+     "step_id": "tests",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.0079565
+    },
+    {
+     "evidence_id": "p3-ready",
+     "step_id": "ready",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.008019
+    }
+   ],
+   "trace": [
+    {
+     "step": "docs",
+     "from": "pending",
+     "to": "running",
+     "note": "writer"
+    },
+    {
+     "step": "docs",
+     "from": "running",
+     "to": "failed",
+     "note": "worker error"
+    },
+    {
+     "step": "tests",
+     "from": "pending",
+     "to": "running",
+     "note": "tester"
+    },
+    {
+     "step": "tests",
+     "from": "running",
+     "to": "completed",
+     "note": "p3-tests"
+    },
+    {
+     "step": "ready",
+     "from": "pending",
+     "to": "running",
+     "note": "release"
+    },
+    {
+     "step": "ready",
+     "from": "running",
+     "to": "completed",
+     "note": "p3-ready"
+    }
+   ],
+   "attempts": 4,
+   "latency_ms": 0.35
+  },
+  {
+   "name": "Test timeout",
+   "correlation_id": "corr-p4",
+   "plan_id": "p4",
+   "status": "partial",
+   "reason": "step_timeout",
+   "errors": [],
+   "owner": "step owner",
+   "recovery": "Check the worker before retrying.",
+   "steps": {
+    "docs": "completed",
+    "tests": "timed_out",
+    "ready": "blocked"
+   },
+   "evidence": [
+    {
+     "evidence_id": "p4-docs",
+     "step_id": "docs",
+     "release_id": "REL-1",
+     "source": "verifier",
+     "passed": true,
+     "produced_at": 1798721990.0082202
+    }
+   ],
+   "trace": [
+    {
+     "step": "docs",
+     "from": "pending",
+     "to": "running",
+     "note": "writer"
+    },
+    {
+     "step": "docs",
+     "from": "running",
+     "to": "completed",
+     "note": "p4-docs"
+    },
+    {
+     "step": "tests",
+     "from": "pending",
+     "to": "running",
+     "note": "tester"
+    },
+    {
+     "step": "tests",
+     "from": "running",
+     "to": "timed_out",
+     "note": "step timed out"
+    },
+    {
+     "step": "ready",
+     "from": "pending",
+     "to": "blocked",
+     "note": "dependency not verified"
+    }
+   ],
+   "attempts": 2,
+   "latency_ms": 200.39
+  },
+  {
+   "name": "Viewer role",
+   "correlation_id": "corr-p5",
+   "plan_id": "p5",
+   "status": "blocked",
+   "reason": "not_authorized",
+   "errors": [],
+   "owner": "policy owner",
+   "recovery": "Use a planner role.",
+   "steps": {
+    "docs": "pending",
+    "tests": "pending",
+    "ready": "pending"
+   },
+   "evidence": [],
+   "trace": [],
+   "attempts": 0,
+   "latency_ms": 0.01
+  },
+  {
+   "name": "Replayed plan",
+   "correlation_id": "corr-p6",
+   "plan_id": "p6",
+   "status": "blocked",
+   "reason": "duplicate_plan",
+   "errors": [],
+   "owner": "caller",
+   "recovery": "Do not replay. Submit a new plan ID.",
+   "steps": {
+    "docs": "pending",
+    "tests": "pending",
+    "ready": "pending"
+   },
+   "evidence": [],
+   "trace": [],
+   "attempts": 0,
+   "latency_ms": 0.0
+  },
+  {
+   "name": "Stale revision",
+   "correlation_id": "corr-p7",
+   "plan_id": "p7",
+   "status": "blocked",
+   "reason": "stale_revision",
+   "errors": [],
+   "owner": "caller",
+   "recovery": "Reload the latest revision.",
+   "steps": {
+    "docs": "pending",
+    "tests": "pending",
+    "ready": "pending"
+   },
+   "evidence": [],
+   "trace": [],
+   "attempts": 0,
+   "latency_ms": 0.0
+  },
+  {
+   "name": "Skips test gate",
+   "correlation_id": "corr-p8",
+   "plan_id": "p8",
+   "status": "unresolved",
+   "reason": "invalid_plan",
+   "errors": [
+    "missing_required_dependency"
+   ],
+   "owner": "planner",
+   "recovery": "Fix the listed errors and submit a new revision.",
+   "steps": {
+    "docs": "pending",
+    "tests": "pending",
+    "ready": "pending"
+   },
+   "evidence": [],
+   "trace": [],
+   "attempts": 0,
+   "latency_ms": 0.03
+  },
+  {
+   "name": "Unknown goal",
+   "correlation_id": "corr-p9",
+   "status": "unresolved",
+   "reason": "invalid_goal",
+   "owner": "requester",
+   "recovery": "Ask for a supported goal.",
+   "steps": {},
+   "attempts": 0,
+   "latency_ms": 0
+  }
+ ],
+ "summary": {
+  "runs": 9,
+  "by_status": {
+   "completed": 1,
+   "partial": 3,
+   "blocked": 3,
+   "unresolved": 2
+  },
+  "attempts": 11,
+  "latency_ms": 201.5
+ }
+}

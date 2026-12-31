@@ -1,0 +1,4 @@
+{"planners":["release_agent"],
+"action_owner":{"write_docs":"writer","run_tests":"tester","check_readiness":"release"},
+"required_dependencies":{"check_readiness":["run_tests"]},
+"max_steps":5,"max_cost":6,"max_retries":1,"max_revisions":2,"step_timeout_s":0.2,"max_goal_chars":200,"max_evidence_age_s":300}

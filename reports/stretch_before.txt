@@ -1,0 +1,17 @@
+Temporary stand-in runner (pytest not installed).
+PASS tests/boundary/test_boundary.py test_rejections_execute_nothing
+PASS tests/boundary/test_boundary.py test_completed_step_is_not_offered_again
+PASS tests/contract/test_contract.py test_required_fields
+PASS tests/contract/test_contract.py test_bad_plans_are_rejected
+PASS tests/contract/test_contract.py test_cannot_skip_running
+PASS tests/primary/test_primary.py test_order_and_completion
+FAIL tests/recovery/test_expiry.py test_old_test_evidence_does_not_open_the_gate
+Traceback (most recent call last):
+  File "/home/claude/p/ai_agent_implement_planning_in_code/tests/recovery/test_expiry.py", line 9, in test_old_test_evidence_does_not_open_the_gate
+    assert ready_steps(plan(), state, 1000.0, load_policy()) == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+PASS tests/recovery/test_recovery.py test_failed_tests_block_readiness
+PASS tests/recovery/test_recovery.py test_timeout_is_distinct_and_not_retried
+PASS tests/recovery/test_recovery.py test_error_retry_is_capped
+9 passed, 1 failed
